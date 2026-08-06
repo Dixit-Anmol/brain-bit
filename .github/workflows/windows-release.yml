@@ -40,6 +40,13 @@ jobs:
         run: |
           Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath build/windows/x64/runner/brainbit-windows.zip
 
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: brainbit-windows
+          path: build/windows/x64/runner/brainbit-windows.zip
+          if-no-files-found: error
+
       - name: Upload release asset
         env:
           GH_TOKEN: ${{ github.token }}
